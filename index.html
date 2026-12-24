@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mairie de Levana Haya et Salomon</title>
+<meta name="claude:search" content="Faire-part de mariage en ligne de Levana Haya et Salomon, brodé ivoire sur lin beige. Une enveloppe en 3D s'ouvre en musique, puis on découvre le mariage à la mairie, avec l'itinéraire, le calendrier et le formulaire de réponse.">
+<meta name="description" content="Levana Haya et Salomon vous invitent à leur mariage, le 18 février 2027 à la mairie du 19e arrondissement de Paris.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mairie de Levana Haya et Salomon">
+<meta property="og:description" content="Ouvrez votre invitation. 18 février 2027, Paris.">
+<meta property="og:image" content="img/partage.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8dcc8">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=8">
+<script>document.documentElement.classList.add('js','ferme')</script>
+</head>
+<body>
+
+<audio id="musique" loop preload="auto"></audio>
+
+<!-- ═════════ L'ENVELOPPE ═════════ -->
+<div id="enveloppe" role="dialog" aria-label="Votre invitation">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <img class="sceau" src="img/medaillon.webp" alt="" width="820" height="820">
+  <button id="ouvrir" class="bouton" type="button">Voir l'invitation</button>
+</div>
+
+<!-- ═════════ BARRE DU HAUT ═════════ -->
+<header class="barre" id="barre">
+  <button class="ouvre-menu" id="ouvre-menu" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="traits" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span>
+  </button>
+  <nav class="liens" aria-label="Sections">
+    <a href="#mairie">La Mairie</a><a href="#reponse">Votre réponse</a>
+  </nav>
+  <p class="mini" aria-hidden="true"><b data-c="j">–</b> j <b data-c="h">–</b> h <b data-c="m">–</b> min <b data-c="s">–</b> s</p>
+  <a class="logo" href="#accueil" aria-label="Retour à l'accueil"><img src="img/logo.svg" alt="" width="52" height="53"></a>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true" inert>
+  <button class="ferme-menu" id="ferme-menu" type="button" aria-label="Fermer le menu"></button>
+  <img class="menu-logo" src="img/logo-brode.webp" alt="" width="900" height="777" loading="lazy">
+  <a href="#accueil">Accueil</a><a href="#mairie">La Mairie</a><a href="#reponse">Votre réponse</a>
+  <img class="menu-fleurs" src="img/guirlande.webp" alt="" width="1100" height="202" loading="lazy">
+</div>
+
+<main>
+
+<!-- ═════════ ACCUEIL ═════════ -->
+<section class="accueil" id="accueil">
+  <img class="coin coin-a" src="img/coin.webp" alt="" width="820" height="818">
+  <img class="coin coin-b" src="img/coin.webp" alt="" width="820" height="818">
+  <div class="petales" aria-hidden="true"></div>
+  <div class="accueil-centre">
+    <h1>
+      <span class="lu">Levana Haya &amp; Salomon</span>
+      <picture>
+        <source media="(min-width: 860px), (orientation: landscape) and (max-height: 520px)" srcset="img/noms.webp" width="1900" height="269">
+        <img src="img/noms-m.webp" alt="" width="1150" height="605">
+      </picture>
+    </h1>
+    <p class="accueil-date">18 février 2027</p>
+    <div class="rebours" id="rebours" role="timer" aria-label="Compte à rebours avant la mairie">
+      <div><b data-c="j">–</b><span>Jours</span></div>
+      <div><b data-c="h">–</b><span>Heures</span></div>
+      <div><b data-c="m">–</b><span>Minutes</span></div>
+      <div><b data-c="s">–</b><span>Secondes</span></div>
+    </div>
+    <a class="descendre" href="#mairie" aria-label="Découvrir la suite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═════════ MAIRIE ═════════ -->
+<section class="scene mairie" id="mairie">
+  <h2>La Mairie</h2>
+  <img class="broderie belle-mairie" src="img/mairie-fresque.webp" alt="La mairie du 19e arrondissement de Paris, peinte en fresque" width="1440" height="1217" loading="lazy" style="width:calc(100% + 28px);max-width:none;margin:-8px -14px">
+  <div class="texte">
+    <p class="noms">Levana Haya &amp; Salomon</p>
+    <p class="oui">se diront <em>« Oui »</em></p>
+    <p class="quand">Jeudi 18 février 2027<br>à 14h</p>
+    <p class="ou"><strong>Mairie du 19<sup>e</sup> arrondissement</strong><br>5-7, place Roger Madec<br>75019 Paris</p>
+    <div class="actions">
+      <a class="bouton" target="_blank" rel="noopener" href="https://waze.com/ul?ll=48.8829193%2C2.3819825&amp;navigate=yes"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-12A7 7 0 0 0 5 9c0 5.600 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>Itinéraire Waze</a>
+      <a class="bouton clair" data-cal="mairie" href="cal/mairie.ics"><svg viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="15" rx="1.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/></svg>Ajouter au calendrier</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ RÉPONSE ═════════ -->
+<section class="reponse" id="reponse">
+  <h2>Votre réponse</h2>
+  <p class="intro">Nous avons hâte de partager ce moment de bonheur avec vous&nbsp;!</p>
+  <div class="carte">
+    <form id="formulaire" novalidate>
+      <div class="duo">
+        <label>Nom<input id="f-nom" name="nom" type="text" autocomplete="family-name" required></label>
+        <label>Prénom<input id="f-prenom" name="prenom" type="text" autocomplete="given-name" required></label>
+      </div>
+      <fieldset data-ev="mairie"><legend>La Mairie <small>18 février, 14h</small></legend></fieldset>
+      <label>Un petit mot pour les mariés<textarea id="f-message" name="message" rows="3" maxlength="1500"></textarea></label>
+      <p class="alerte" id="alerte" role="alert" hidden></p>
+      <button class="bouton" id="envoyer" type="submit">Envoyer ma réponse</button>
+    </form>
+    <div class="merci" id="merci" tabindex="-1" hidden>
+      <p class="merci-titre">Merci <span id="merci-nom"></span></p>
+      <p>Votre réponse est bien enregistrée.</p>
+    </div>
+  </div>
+</section>
+<!-- ═════════ CONTACT ═════════ : les numéros se règlent dans js/config.js -->
+<section class="contact" id="contact" hidden>
+  <h2>Nous joindre</h2>
+  <div class="actions" id="numeros"></div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-brode.webp" alt="" width="900" height="777" loading="lazy">
+  <p class="noms">Levana Haya &amp; Salomon</p>
+  <p>18 février 2027</p>
+</footer>
+
+<button class="son" id="son" type="button" aria-label="Couper la musique" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="lire" d="M9 6.500v11l8.500-5.500z"/></svg>
+</button>
+
+<script src="js/config.js?v=8"></script>
+<script src="js/three.min.js?v=8"></script>
+<script src="js/enveloppe.js?v=8"></script>
+<script src="js/site.js?v=8"></script>
+</body>
+</html>
