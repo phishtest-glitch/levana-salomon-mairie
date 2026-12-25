@@ -80,6 +80,7 @@ h2{font:400 clamp(3.1rem,12vw,5rem)/1.15 "Great Vibes",cursive;color:var(--bronz
 .petales{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .petales i{position:absolute;top:-60px;width:20px;aspect-ratio:64/74;background:url(../img/petale.webp) center/contain no-repeat;animation:tombe var(--d) linear var(--r) both}
 .petales i.blanc{background-image:url(../img/petale-blanc.webp)}
+.petales i.feuille{aspect-ratio:52/86;background-image:url(../img/feuille.webp)}
 .petales i.or{aspect-ratio:1;border-radius:50% 0;background:linear-gradient(135deg,#f6dfae,#cf9f52)}
 .petales i.sans-fin{animation-iteration-count:infinite}
 @keyframes tombe{to{transform:translate3d(var(--x),calc(100vh + 120px),0) rotate(var(--a)) rotateY(540deg)}}
@@ -211,10 +212,9 @@ footer img{width:170px;margin-bottom:8px}
 main{overflow:hidden;overflow:clip}
 
 /* ── touches de rose et de blanc ── */
-.union,.oui em{color:var(--rose)}
 .descendre{color:var(--rose);outline-color:rgba(208,111,136,.75)}
 .carte{margin-top:62px;padding-top:58px}
-.carte::after{content:"";position:absolute;left:50%;top:0;width:min(88%,440px);aspect-ratio:1100/200;transform:translate(-50%,-56%);background:url(../img/guirlande.webp) center/contain no-repeat;pointer-events:none}
+.carte::after{content:"";position:absolute;left:50%;top:0;width:min(88%,440px);aspect-ratio:1100/218;transform:translate(-50%,-52%);background:url(../img/guirlande.webp) center/contain no-repeat;pointer-events:none}
 fieldset{border-top-color:rgba(208,111,136,.55)}
 .choix label:has([value=oui]:checked){background:var(--rose);border-color:var(--rose);color:#fff}
 .combien{background:var(--rose-pale)}
@@ -223,6 +223,7 @@ fieldset{border-top-color:rgba(208,111,136,.55)}
 .fleurs-pied{width:min(78vw,380px)!important;margin-bottom:18px!important}
 #fete{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
 @media(min-width:900px){.carte{padding-top:74px}.fleurs-mairie{grid-column:1;grid-row:2;align-self:end;width:min(80%,520px);margin:0 auto -34px;z-index:1}}
+.esp{font-size:.72em;color:#b08a55;margin:0 .1em}
 
 /* ── contact ── */
 .contact{display:grid;justify-items:center;gap:20px;padding:64px 18px 10px;text-align:center}

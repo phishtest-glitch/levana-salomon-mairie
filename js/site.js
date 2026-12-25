@@ -36,8 +36,8 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const z = document.querySelector('.petales'), petit = innerWidth < 700, a = Math.random;
     const seme = (n, retard, sansFin) => { for (let i = 0; i < n; i++) {
-      const p = document.createElement('i'), h = a(), or = !sansFin && h > .82;
-      p.className = (or ? 'or' : h > .48 ? 'blanc' : '') + (sansFin ? ' sans-fin' : '');
+      const p = document.createElement('i'), h = a(), or = !sansFin && h > .85;
+      p.className = (or ? 'or' : h > .64 ? 'feuille' : h > .34 ? 'blanc' : '') + (sansFin ? ' sans-fin' : '');
       p.style.cssText = `left:${a() * 100}%;width:${or ? 5 + a() * 5 : 13 + a() * 15}px;--d:${(sansFin ? 10 : 5) + a() * 6}s;--r:${a() * retard}s;--x:${(a() - .5) * 260}px;--a:${(a() - .5) * 700}deg`;
       if (!sansFin) p.addEventListener('animationend', () => p.remove()); z.append(p);
     } };
@@ -72,7 +72,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = document.createElement('canvas'), x = c.getContext('2d'), e = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight, a = Math.random;
     c.id = 'fete'; c.width = W * e; c.height = H * e; document.body.append(c); x.scale(e, e);
-    const tons = ['#d06f88', '#f1abb9', '#fbd9dc', '#ffffff', '#fff6ee', '#dba95c'], v = Math.sqrt(H) * .62;
+    const tons = ['#d06f88', '#f1abb9', '#ffffff', '#9fae80', '#fbd9dc', '#dba95c', '#fff6ee', '#c6cfa9'], v = Math.sqrt(H) * .62;
     const g = Array.from({ length: W < 700 ? 130 : 220 }, (_, i) => { const d = i % 2, t = (d ? -1 : 1) * (.25 + a() * .75), f = v * (.62 + a() * .75);
       return { x: d ? W + 8 : -8, y: H * .78, vx: t * W * .0125 * (.5 + a()), vy: -f, r: a() * 6, vr: (a() - .5) * .3, l: 6 + a() * 9, k: a() * 6, c: tons[i % tons.length], or: i % tons.length === 5, dep: a() * 260 }; });
     let t0 = 0, av = 0;
