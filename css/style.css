@@ -6,7 +6,7 @@
 @font-face{font-family:Cormorant;font-weight:600;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Cormorant;font-weight:400;font-style:italic;src:url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-display:swap}
 @property --fil{syntax:"<number>";inherits:false;initial-value:130}
-:root{--lin:#efe6da;--lin-fonce:#e8dcc8;--ivoire:#fffaf1;--bronze:#74552f;--fil-or:#b08a55;--encre:#4b3a28;--sable:#dfcaa9;--barre:68px;color-scheme:light}
+:root{--rose:#b9637b;--rose-pale:#f6dcdc;--lin:#efe6da;--lin-fonce:#e8dcc8;--ivoire:#fffaf1;--bronze:#74552f;--fil-or:#b08a55;--encre:#4b3a28;--sable:#dfcaa9;--barre:68px;color-scheme:light}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barre) + 10px);-webkit-text-size-adjust:100%}
 body{background:var(--lin) url(../img/lin.webp) 0 0/300px;color:var(--encre);font:500 1.3rem/1.5 Cormorant,Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -79,6 +79,9 @@ h2{font:400 clamp(3.1rem,12vw,5rem)/1.15 "Great Vibes",cursive;color:var(--bronz
 .descendre{margin-top:clamp(18px,4vh,40px);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:var(--bronze);background:#fbf5ea;box-shadow:0 6px 14px -6px rgba(84,58,26,.5);outline:1.5px dashed rgba(176,138,85,.8);outline-offset:-5px}
 .petales{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .petales i{position:absolute;top:-60px;width:20px;aspect-ratio:64/74;background:url(../img/petale.webp) center/contain no-repeat;animation:tombe var(--d) linear var(--r) both}
+.petales i.blanc{background-image:url(../img/petale-blanc.webp)}
+.petales i.or{aspect-ratio:1;border-radius:50% 0;background:linear-gradient(135deg,#f6dfae,#cf9f52)}
+.petales i.sans-fin{animation-iteration-count:infinite}
 @keyframes tombe{to{transform:translate3d(var(--x),calc(100vh + 120px),0) rotate(var(--a)) rotateY(540deg)}}
 
 /* ── scènes ── */
@@ -179,24 +182,26 @@ footer img{width:170px;margin-bottom:8px}
 .pensee .prenoms+.prenoms{margin-top:-2px}
 .prenoms small{font:italic 400 1.35rem/1 Cormorant,Georgia,serif;color:#8a6a40;white-space:nowrap}
 
-/* ── les deux familles, sur une étoffe surpiquée ── */
-.lignee{position:relative;display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);align-items:center;width:min(100%,780px);margin:58px auto 14px;padding:54px 13px 40px;text-align:center;background:#fcf7ee;border-radius:4px;box-shadow:0 20px 40px -24px rgba(84,58,26,.6),0 2px 5px rgba(84,58,26,.13)}
-.lignee::before{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(176,138,85,.7);border-radius:2px;pointer-events:none}
-.lignee-fleurs{position:absolute;left:50%;top:0;width:min(82%,440px);max-width:none;transform:translate(-50%,-52%)}
-.lignee h3{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;font:italic 400 1.2rem/1.2 Cormorant,Georgia,serif;color:#8a6a40}
-.lignee h3::before,.lignee h3::after{content:"";width:clamp(20px,9vw,90px);height:1.5px;background:repeating-linear-gradient(90deg,var(--fil-or) 0 6px,transparent 6px 10px)}
-.cote{display:grid;justify-items:center;padding:20px 4px 32px}
-.cote:last-child,.cote:nth-last-child(2){padding-bottom:0}
-.pers{display:grid;justify-items:center}
-.pers small{font:italic 400 1.02rem/1.2 Cormorant,Georgia,serif;color:#8a6a40}
-.pers b{font:400 clamp(1.18rem,6.1vw,2.1rem)/1.32 "Great Vibes",cursive;color:var(--bronze);white-space:nowrap}
-.pers b i{font-style:normal;color:var(--fil-or)}
-.pers span{font-weight:600;font-size:clamp(.98rem,4.1vw,1.25rem);line-height:1.2;letter-spacing:.13em;margin-right:-.13em;text-transform:uppercase;color:var(--encre)}
-.lien{display:flex;align-items:center;gap:10px;margin:8px 0 2px;font:400 1.7rem/1.1 "Great Vibes",cursive;color:var(--fil-or)}
-.lien::before,.lien::after{content:"";width:20px;height:1.5px;background:repeating-linear-gradient(90deg,var(--fil-or) 0 5px,transparent 5px 8px)}
-@media(max-width:359px){.texte.large>p:not([class]) br{display:none}.texte.large>p{text-wrap:balance}}
-@media(min-width:620px){.lignee{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-inline:40px}}
-@media(min-width:900px){.lignee{width:min(100%,860px);margin-top:76px;padding:80px 60px 58px}.lignee h3{font-size:1.45rem}.pers small{font-size:1.25rem}.pers b{font-size:2.9rem;line-height:1.25}.pers span{font-size:1.35rem}.lien{font-size:2.2rem;margin:12px 0 4px}.cote{padding:24px 4px 40px}}
+/* ── chaque famille au-dessus du prénom de son enfant ── */
+.annonce{text-align:center;max-width:32em;text-wrap:balance}
+@media(max-width:619px){.annonce br{display:none}}
+.maries{--axe:53.3%;position:relative;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);width:min(100%,760px);text-align:center;margin:6px 0 4px}
+.maries::before{content:"";position:absolute;left:var(--axe);top:6px;bottom:104px;width:1.5px;margin-left:-.75px;background:repeating-linear-gradient(180deg,var(--fil-or) 0 8px,transparent 8px 14px)}
+.gp,.pa{display:grid;justify-items:center;align-content:center;padding:0 6px 26px}
+.pa{gap:5px;align-content:end}
+.parent{display:grid;justify-items:center;line-height:1.22}
+.parent small{font:italic 400 1.05rem/1.25 Cormorant,Georgia,serif;color:#8a6a40}
+.parent b{font-weight:600;font-size:clamp(1.12rem,5.3vw,1.5rem);white-space:nowrap;color:var(--encre)}
+.parent span{font-weight:600;font-size:clamp(.95rem,4vw,1.15rem);letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase;color:var(--bronze)}
+.et{font:400 1.6rem/1.1 "Great Vibes",cursive;color:var(--fil-or)}
+.union{position:absolute;left:calc(var(--axe) + 3.4vw);bottom:calc(clamp(1.3rem,5.6vw,1.8rem)*1.35 + .3rem);transform:translateX(-50%);font:400 clamp(1.2rem,6.2vw,2rem)/1.2 "Great Vibes",cursive;color:var(--fil-or)}
+.nom{color:var(--bronze);padding-top:6px}
+.nom b{display:block;font:400 clamp(1.6rem,8.9vw,3.9rem)/1.2 "Great Vibes",cursive;white-space:nowrap}
+.nom span{display:block;font-size:clamp(1.3rem,5.6vw,1.8rem);line-height:1.35;color:var(--encre)}
+.fresque-houppa{width:calc(100% + 32px);max-width:none;margin:-4px -16px 0;justify-self:start}
+@media(min-width:620px){.fresque-houppa{width:min(100%,900px);margin-inline:auto;justify-self:center}}
+@media(min-width:620px){.maries{--axe:50%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.union{left:54.5%}}
+@media(min-width:900px){.union{font-size:3rem;bottom:2.6rem}.maries{margin-top:14px}.maries::before{bottom:140px}.gp,.pa{padding-bottom:34px}.parent small{font-size:1.3rem}.parent b{font-size:1.85rem}.parent span{font-size:1.3rem}.et{font-size:2.1rem}}
 
 /* ── grandes photos : bord à bord sur téléphone, tirage posé sur ordinateur ── */
 .belle{width:calc(100% + 36px);max-width:none;margin:10px -18px 14px;justify-self:start}
@@ -204,6 +209,20 @@ footer img{width:170px;margin-bottom:8px}
 @media(min-width:620px){.belle{width:100%;margin-inline:auto;justify-self:center;border-radius:3px;box-shadow:0 26px 50px -26px rgba(84,58,26,.65)}}
 @media(min-width:900px){.arc{width:600px}.belle-houppa{max-width:1000px}.belle-mairie{grid-column:1;grid-row:1/3}}
 main{overflow:hidden;overflow:clip}
+
+/* ── touches de rose et de blanc ── */
+.union,.oui em{color:var(--rose)}
+.descendre{color:var(--rose);outline-color:rgba(208,111,136,.75)}
+.carte{margin-top:62px;padding-top:58px}
+.carte::after{content:"";position:absolute;left:50%;top:0;width:min(88%,440px);aspect-ratio:1100/200;transform:translate(-50%,-56%);background:url(../img/guirlande.webp) center/contain no-repeat;pointer-events:none}
+fieldset{border-top-color:rgba(208,111,136,.55)}
+.choix label:has([value=oui]:checked){background:var(--rose);border-color:var(--rose);color:#fff}
+.combien{background:var(--rose-pale)}
+.merci-titre{color:var(--rose)}
+.fleurs-mairie{width:min(86%,430px);margin:-26px auto 2px}
+.fleurs-pied{width:min(78vw,380px)!important;margin-bottom:18px!important}
+#fete{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none}
+@media(min-width:900px){.carte{padding-top:74px}.fleurs-mairie{grid-column:1;grid-row:2;align-self:end;width:min(80%,520px);margin:0 auto -34px;z-index:1}}
 
 /* ── contact ── */
 .contact{display:grid;justify-items:center;gap:20px;padding:64px 18px 10px;text-align:center}

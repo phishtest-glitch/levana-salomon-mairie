@@ -34,12 +34,14 @@
 
   function petales() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const z = document.querySelector('.petales'), n = innerWidth < 700 ? 14 : 26;
-    for (let i = 0; i < n; i++) {
-      const p = document.createElement('i'), a = Math.random;
-      p.style.cssText = `left:${a() * 100}%;width:${13 + a() * 15}px;--d:${7 + a() * 7}s;--r:${a() * 6}s;--x:${(a() - .5) * 240}px;--a:${(a() - .5) * 700}deg`;
-      p.addEventListener('animationend', () => p.remove()); z.append(p);
-    }
+    const z = document.querySelector('.petales'), petit = innerWidth < 700, a = Math.random;
+    const seme = (n, retard, sansFin) => { for (let i = 0; i < n; i++) {
+      const p = document.createElement('i'), h = a(), or = !sansFin && h > .82;
+      p.className = (or ? 'or' : h > .48 ? 'blanc' : '') + (sansFin ? ' sans-fin' : '');
+      p.style.cssText = `left:${a() * 100}%;width:${or ? 5 + a() * 5 : 13 + a() * 15}px;--d:${(sansFin ? 10 : 5) + a() * 6}s;--r:${a() * retard}s;--x:${(a() - .5) * 260}px;--a:${(a() - .5) * 700}deg`;
+      if (!sansFin) p.addEventListener('animationend', () => p.remove()); z.append(p);
+    } };
+    seme(petit ? 26 : 46, 1.2); seme(petit ? 14 : 24, 6); seme(petit ? 5 : 9, 14, true);   // la pluie, puis quelques pétales qui continuent
   }
 
   /* ── Broderies qui se dévoilent, barre du haut ── */
@@ -64,6 +66,24 @@
     const [t, d, l] = AGENDA[a.dataset.cal];
     a.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t) + '&dates=' + d + '&location=' + encodeURIComponent(l); a.target = '_blank'; a.rel = 'noopener';
   });
+
+  /* ── Confettis : pétales roses, blancs et éclats dorés, quand l'invité vient ── */
+  function fete() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = document.createElement('canvas'), x = c.getContext('2d'), e = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight, a = Math.random;
+    c.id = 'fete'; c.width = W * e; c.height = H * e; document.body.append(c); x.scale(e, e);
+    const tons = ['#d06f88', '#f1abb9', '#fbd9dc', '#ffffff', '#fff6ee', '#dba95c'], v = Math.sqrt(H) * .62;
+    const g = Array.from({ length: W < 700 ? 130 : 220 }, (_, i) => { const d = i % 2, t = (d ? -1 : 1) * (.25 + a() * .75), f = v * (.62 + a() * .75);
+      return { x: d ? W + 8 : -8, y: H * .78, vx: t * W * .0125 * (.5 + a()), vy: -f, r: a() * 6, vr: (a() - .5) * .3, l: 6 + a() * 9, k: a() * 6, c: tons[i % tons.length], or: i % tons.length === 5, dep: a() * 260 }; });
+    let t0 = 0, av = 0;
+    requestAnimationFrame(function image(n) {
+      t0 = t0 || n; const t = n - t0, dt = Math.min(2.2, av ? (n - av) / 16.7 : 1); av = n; x.clearRect(0, 0, W, H);
+      for (const p of g) { if (t < p.dep) continue; p.vy += .30 * dt; p.vx *= 1 - .012 * dt; if (p.vy > 3.1) p.vy = 3.1; p.x += (p.vx + Math.sin(t / 420 + p.k) * .9) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+        x.save(); x.globalAlpha = Math.max(0, Math.min(1, (5600 - t) / 900)); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, .35 + .65 * Math.abs(Math.cos(t / 260 + p.k))); x.fillStyle = p.c; x.shadowColor = 'rgba(120,70,60,.28)'; x.shadowBlur = 2;
+        x.beginPath(); if (p.or) x.rect(-p.l * .3, -p.l * .3, p.l * .6, p.l * .6); else { x.moveTo(0, p.l * .7); x.bezierCurveTo(-p.l, 0, -p.l * .55, -p.l * .9, 0, -p.l * .62); x.bezierCurveTo(p.l * .55, -p.l * .9, p.l, 0, 0, p.l * .7); } x.fill(); x.restore(); }
+      if (t < 5600) requestAnimationFrame(image); else c.remove();
+    });
+  }
 
   /* ── Numéros de téléphone ── */
   for (const [nom, numero] of TELEPHONES) {
@@ -100,7 +120,9 @@
       const r = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: arret.signal, body: JSON.stringify({
         site: SITE, nom: $('f-nom').value.trim(), prenom: $('f-prenom').value.trim(), mairie: nb('mairie'), houppa: nb('houppa'), soiree: nb('soiree'), message: $('f-message').value.trim() }) });
       const d = await r.json(); if (d.status !== 'ok') throw new Error(d.detail);
-      $('merci-nom').textContent = $('f-prenom').value.trim(); f.hidden = true; $('merci').hidden = false; $('merci').focus();
+      const vient = nb('mairie') + nb('houppa') + nb('soiree') > 0;
+      $('merci').querySelector('p:last-child').textContent = vient ? 'Mazal tov ! Nous avons hâte de faire la fête avec vous.' : 'Votre réponse est bien enregistrée. Vous allez nous manquer.';
+      $('merci-nom').textContent = $('f-prenom').value.trim(); f.hidden = true; $('merci').hidden = false; $('merci').focus({ preventScroll: true }); $('merci').scrollIntoView({ block: 'center' }); if (vient) fete();
     } catch (err) {
       dis("Votre réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.");
     } finally { clearTimeout(minuteur); bEnv.disabled = false; bEnv.textContent = 'Envoyer ma réponse'; }
