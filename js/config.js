@@ -5,7 +5,7 @@
 /* 1) Lien du Google Sheet : colle entre les guillemets l'adresse qui
       finit par /exec (voir google-sheet.gs). Le même lien va dans les
       deux sites : les réponses se rangent dans deux onglets séparés. */
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxrs2HpJYZYLIronVilXxp3INqFnyoyUqXqJsynxtgEziyhHhyr7fX324NDt4O-TWHR/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz3m-n67viLKWe0kUb4Rl2au8bMkmZddHokmAZvp4Jhm5L9QEve1TcC1UZ_xFEiPwEU/exec';
 
 /* 2) Téléphones affichés en bas du site, un par ligne. */
 const TELEPHONES = [
