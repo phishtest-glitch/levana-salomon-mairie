@@ -121,7 +121,7 @@
         site: SITE, nom: $('f-nom').value.trim(), prenom: $('f-prenom').value.trim(), mairie: nb('mairie'), houppa: nb('houppa'), soiree: nb('soiree'), message: $('f-message').value.trim() }) });
       const d = await r.json(); if (d.status !== 'ok') throw new Error(d.detail);
       const vient = nb('mairie') + nb('houppa') + nb('soiree') > 0;
-      $('merci').querySelector('p:last-child').textContent = vient ? 'Mazal tov ! Nous avons hâte de faire la fête avec vous.' : 'Votre réponse est bien enregistrée. Vous allez nous manquer.';
+      $('merci').querySelector('p:last-child').textContent = vient ? 'Merci de vous joindre à nous pour célébrer cette belle étape de notre vie, בעזרת השם (Béézrat Hachem) !' : 'Votre réponse est bien enregistrée. Vous allez nous manquer.';
       $('merci-nom').textContent = $('f-prenom').value.trim(); f.hidden = true; $('merci').hidden = false; $('merci').focus({ preventScroll: true }); $('merci').scrollIntoView({ block: 'center' }); if (vient) fete();
     } catch (err) {
       dis("Votre réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.");
